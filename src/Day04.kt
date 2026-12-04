@@ -3,14 +3,15 @@
 fun main() {
     fun reprintSize(s: String): Long {
         return (1..s.length)
-            .first { l ->
-                val chunked = s.chunked(l)
-                chunked
+            .first { width ->
+                val chunks = s.chunked(width)
+                chunks
                     .first()
-                    .indices.all { k ->
-                        chunked
-                            .mapNotNull { c ->
-                                c.getOrNull(k)
+                    .indices.all { col ->
+                        chunks
+                            .mapNotNull { letter ->
+                                letter
+                                    .getOrNull(col)
                                     .takeIf { it != '?' }
                             }
                             .allEqual()
