@@ -2,18 +2,20 @@
 
 fun main() {
     fun reprintSize(s: String): Long {
-        return (1..s.length).first { l ->
-            val chunked = s.chunked(l)
-            chunked.first()
-                .indices.all { k ->
-                    chunked
-                        .mapNotNull { c ->
-                            c.getOrNull(k)
-                                .takeIf { it != '?' }
-                        }
-                        .allEqual()
-                }
-        }.toLong()
+        return (1..s.length)
+            .first { l ->
+                val chunked = s.chunked(l)
+                chunked.first()
+                    .indices.all { k ->
+                        chunked
+                            .mapNotNull { c ->
+                                c.getOrNull(k)
+                                    .takeIf { it != '?' }
+                            }
+                            .allEqual()
+                    }
+            }
+            .toLong()
     }
 
     fun part1(input: List<String>): Long {
