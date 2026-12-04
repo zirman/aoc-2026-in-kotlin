@@ -5,7 +5,8 @@ fun main() {
         return (1..s.length)
             .first { l ->
                 val chunked = s.chunked(l)
-                chunked.first()
+                chunked
+                    .first()
                     .indices.all { k ->
                         chunked
                             .mapNotNull { c ->
