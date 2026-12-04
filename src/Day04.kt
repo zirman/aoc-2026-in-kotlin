@@ -5,17 +5,15 @@ fun main() {
         return (1..s.length)
             .first { width ->
                 val chunks = s.chunked(width)
-                chunks
-                    .first()
-                    .indices.all { col ->
-                        chunks
-                            .mapNotNull { letter ->
-                                letter
-                                    .getOrNull(col)
-                                    .takeIf { it != '?' }
-                            }
-                            .allEqual()
-                    }
+                chunks.first().indices.all { col ->
+                    chunks
+                        .mapNotNull { letter ->
+                            letter
+                                .getOrNull(col)
+                                .takeIf { it != '?' }
+                        }
+                        .allEqual()
+                }
             }
             .toLong()
     }
