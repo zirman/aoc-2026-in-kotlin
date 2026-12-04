@@ -6,8 +6,11 @@ fun main() {
             val chunked = s.chunked(l)
             chunked.first()
                 .indices.all { k ->
-                    chunked.mapNotNull { it.getOrNull(k) }
-                        .filter { it != '?' }
+                    chunked
+                        .mapNotNull { c ->
+                            c.getOrNull(k)
+                                .takeIf { it != '?' }
+                        }
                         .allEqual()
                 }
         }.toLong()
