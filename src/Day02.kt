@@ -1,3 +1,5 @@
+import kotlin.time.measureTimedValue
+
 fun main() {
     val roygbv = sequence {
         while (true) {
@@ -44,6 +46,6 @@ fun main() {
     check(part2(listOf("groovyyoyo")) == 55L)
     check(part2(listOf("roygbvroygbvroygbv")) == 103L)
     val input = readInput("Day02")
-    part1(input).println()
-    part2(input).println()
+    measureTimedValue { part1(input) }.println()
+    measureTimedValue { part2(input) }.println()
 }

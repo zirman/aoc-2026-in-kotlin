@@ -1,3 +1,5 @@
+import kotlin.time.measureTimedValue
+
 fun main() {
     fun part1(input: List<String>): Long {
         val width = input.first().length
@@ -305,6 +307,6 @@ fun main() {
         ) == 196L
     )
     val input = readInput("Day03")
-    part1(input).println()
-    part2(input).println()
+    measureTimedValue { part1(input) }.println()
+    measureTimedValue { part2(input) }.println()
 }

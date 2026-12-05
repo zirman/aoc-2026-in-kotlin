@@ -1,5 +1,8 @@
 @file:OptIn(ExperimentalStdlibApi::class)
 
+import kotlin.time.measureTimedValue
+
+
 fun main() {
     fun reprintSize(s: String): Long {
         return (1..s.length)
@@ -32,6 +35,6 @@ fun main() {
     check(part1(readInput("Day04_test")) == 16L)
     check(part2(readInput("Day04_test2")) == 16L)
     val input = readInput("Day04")
-    part1(input).println()
-    part2(input).println()
+    measureTimedValue { part1(input) }.println()
+    measureTimedValue { part2(input) }.println()
 }

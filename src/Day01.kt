@@ -1,3 +1,5 @@
+import kotlin.time.measureTimedValue
+
 fun main() {
     fun part1(input: List<String>): Long = input
         .map { it.toLong() }
@@ -22,6 +24,6 @@ fun main() {
     val testInput = readInput("Day01_test")
     check(part1(testInput) == 186276L)
     val input = readInput("Day01")
-    part1(input).println()
-    part2(input).println()
+    measureTimedValue { part1(input) }.println()
+    measureTimedValue { part2(input) }.println()
 }
