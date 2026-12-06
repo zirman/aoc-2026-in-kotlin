@@ -4,10 +4,10 @@ import kotlin.math.pow
 import kotlin.time.measureTimedValue
 
 sealed interface Button {
-    data class Add(val x: Long) : Button
-    data class Mul(val x: Long) : Button
-    data class Div(val x: Long) : Button
-    data class Rep(val x: Char, val y: Char) : Button
+    data class Add(val num: Long) : Button
+    data class Mul(val num: Long) : Button
+    data class Div(val num: Long) : Button
+    data class Rep(val num1: Char, val num2: Char) : Button
     data object Oct : Button
     data object Bksp : Button
 }
@@ -16,24 +16,24 @@ fun main() {
     val buttonRegex = """\s*\[([^]]+)]""".toRegex()
     fun Long.toOctal(): Long {
         var pow = 8.0.pow(floor(log(toDouble(), 8.0))).toLong()
-        var remaining = this
-        var octal = 0L
+        var rem = this
+        var oct = 0L
         while (pow != 0L) {
-            octal = (octal * 10) + (remaining / pow)
-            remaining -= (remaining / pow) * pow
+            oct = (oct * 10) + (rem / pow)
+            rem -= (rem / pow) * pow
             pow /= 8
         }
-        return octal
+        return oct
     }
 
     fun Long.press(button: Button): Long {
         return when (button) {
-            is Button.Add -> this * 10 + button.x
+            is Button.Add -> this * 10 + button.num
             is Button.Bksp -> this / 10
-            is Button.Div -> this / button.x
-            is Button.Mul -> this * button.x
+            is Button.Div -> this / button.num
+            is Button.Mul -> this * button.num
             is Button.Oct -> this.toOctal()
-            is Button.Rep -> toString().map { if (it == button.x) button.y else it }.joinToString("") { "$it" }.toLong()
+            is Button.Rep -> toString().map { if (it == button.num1) button.num2 else it }.joinToString("") { "$it" }.toLong()
         }
     }
 
