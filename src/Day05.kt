@@ -1,6 +1,4 @@
-import kotlin.math.floor
 import kotlin.math.log
-import kotlin.math.pow
 import kotlin.time.measureTimedValue
 
 sealed interface Button {
@@ -12,10 +10,18 @@ sealed interface Button {
     data object Bksp : Button
 }
 
+fun Long.pow(i: Int): Long {
+    var acc = 1L
+    for (_ in 1..i) {
+        acc *= this
+    }
+    return acc
+}
+
 fun main() {
     val buttonRegex = """\s*\[([^]]+)]""".toRegex()
     fun Long.toOctal(): Long {
-        var pow = 8.0.pow(floor(log(toDouble(), 8.0))).toLong()
+        var pow = 8L.pow(log(x = toDouble(), base = 8.0).toInt())
         var rem = this
         var oct = 0L
         while (pow != 0L) {
@@ -33,7 +39,8 @@ fun main() {
             is Button.Div -> this / button.num
             is Button.Mul -> this * button.num
             is Button.Oct -> this.toOctal()
-            is Button.Rep -> toString().map { if (it == button.num1) button.num2 else it }.joinToString("") { "$it" }.toLong()
+            is Button.Rep -> toString().map { if (it == button.num1) button.num2 else it }.joinToString("") { "$it" }
+                .toLong()
         }
     }
 
