@@ -1,6 +1,7 @@
-@file:OptIn(ExperimentalStdlibApi::class)
-
-import jdk.internal.org.jline.utils.InfoCmp
+import kotlin.math.ceil
+import kotlin.math.floor
+import kotlin.math.log
+import kotlin.math.pow
 import kotlin.time.measureTimedValue
 
 sealed interface Button {
@@ -15,16 +16,15 @@ sealed interface Button {
 fun main() {
     val buttonRegex = """\s*\[([^]]+)]""".toRegex()
     fun Long.toOctal(): Long {
-        var x = 1_073_741_824L * 8 * 8 * 8
-        var s = this
-        var q = 0L
-
-        while (x != 0L) {
-            q = (q * 10) + s / x
-            s -= ((s / x) * x)
-            x /= 8
+        var pow = 8.0.pow(floor(log(toDouble(), 8.0))).toLong()
+        var remaining = this
+        var octal = 0L
+        while (pow != 0L) {
+            octal = (octal * 10) + (remaining / pow)
+            remaining -= (remaining / pow) * pow
+            pow /= 8
         }
-        return q
+        return octal
     }
 
     fun Long.press(button: Button): Long {
@@ -71,11 +71,11 @@ fun main() {
     fun part1(input: List<String>): Long {
         val buttons = buildButtons(input)
         return buildSet {
-            fun recur(i: Int, x: Long) {
-                if (i == 4) return
-                add(x)
+            fun recur(pressCount: Int, display: Long) {
+                if (pressCount == 4) return
+                add(display)
                 buttons.forEach {
-                    recur(i + 1, x.press(it))
+                    recur(pressCount + 1, display.press(it))
                 }
             }
             recur(0, 0)
@@ -85,14 +85,14 @@ fun main() {
     fun part2(input: List<String>): Long {
         val buttons = buildButtons(input)
         return buildSet {
-            fun bar(x: Long) {
-                if (x in this) return
-                add(x)
+            fun recur(display: Long) {
+                if (display in this) return
+                add(display)
                 buttons.forEach { a ->
-                    bar(x.press(a).takeIf { it < 10000 } ?: x)
+                    recur(display.press(a).takeIf { it < 10000 } ?: display)
                 }
             }
-            bar(0)
+            recur(0)
         }.sum()
     }
 
