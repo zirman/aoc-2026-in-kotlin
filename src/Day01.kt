@@ -6,9 +6,9 @@ fun main() {
         .groupingBy { it }
         .eachCount()
         .asSequence()
-        .sortedByDescending { (_, count) -> count }
+        .sortedByDescending { [_, count] -> count }
         .take(3)
-        .map { (id1, _) -> id1 }
+        .map { [id1, _] -> id1 }
         .reduce { id1, id2 -> id1 * id2 }
 
     fun part2(input: List<String>): Long = input
@@ -16,9 +16,9 @@ fun main() {
         .groupingBy { it }
         .eachCount()
         .asSequence()
-        .sortedBy { (_, count) -> count }
+        .sortedBy { [_, count] -> count }
         .take(3)
-        .map { (id1, _) -> id1 }
+        .map { [id1, _] -> id1 }
         .reduce { id1, id2 -> id1 * id2 }
 
     val testInput = readInput("Day01_test")

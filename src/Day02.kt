@@ -9,7 +9,7 @@ fun main() {
 
     fun part1(input: List<String>): Long {
         val s = roygbv.iterator()
-        s.next()
+        val _ = s.next()
         var distance = 0L
         input.first().forEach { c2 ->
             for (c in s) {
@@ -24,7 +24,7 @@ fun main() {
 
     fun part2(input: List<String>): Long {
         val s = roygbv.iterator()
-        s.next()
+        val _ = s.next()
         var distance = 0L
         input.first()
             .toList()
