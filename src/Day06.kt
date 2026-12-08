@@ -9,12 +9,20 @@ data class Vec2(val x: Int, val y: Int) {
         return Vec2(x - other.x, y - other.y)
     }
 
+    fun inv(): Vec2 {
+        return Vec2(-x, -y)
+    }
+
     fun flipX(): Vec2 {
         return Vec2(-x, y)
     }
 
     fun flipY(): Vec2 {
         return Vec2(x, -y)
+    }
+
+    override fun toString(): String {
+        return "$x,$y"
     }
 }
 
