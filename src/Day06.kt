@@ -9,8 +9,13 @@ data class Vec2(val x: Int, val y: Int) {
         return Vec2(x - other.x, y - other.y)
     }
 
-    fun inv(): Vec2 {
-        return Vec2(-x, -y)
+    operator fun times(other: Int): Vec2 {
+        return Vec2(x * other, y * other)
+    }
+
+    operator fun div(d: Int): Vec2 {
+        check(x % d == 0 && y % d == 0)
+        return Vec2(x / d, y / d)
     }
 
     fun flipX(): Vec2 {
