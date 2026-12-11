@@ -1,5 +1,4 @@
 import java.util.PriorityQueue
-import kotlin.math.min
 import kotlin.text.contains
 import kotlin.time.measureTimedValue
 
@@ -97,7 +96,7 @@ fun main() {
                     }
                     recur(frontier = shelters.toSet(), visited = emptySet(), steps = 0)
                 }
-                val q = PriorityQueue(compareBy<Day10State> { it.bots.sumOf { dists[it] } }.thenBy { it.steps })
+                val q = PriorityQueue(compareBy<Day10State> { it.steps + it.bots.maxOf { dists[it] } })
 
                 q.add(Day10State(steps = 0, bots = bots))
                 val visitedSteps = mutableMapOf<List<Vec2>, Int>()
@@ -114,7 +113,6 @@ fun main() {
                                 q.removeAll { it.steps + it.bots.maxOf { dists[it] } >= bestSolution }
                             }
                         }
-//                        if (state.steps + bots.maxOf { dists[it] } >= bestSolution) return recur()
                         val steps = state.steps + 1
                         var botsNext = bots.map { it.up() }
                         var wasVisitedSteps = visitedSteps[botsNext]
