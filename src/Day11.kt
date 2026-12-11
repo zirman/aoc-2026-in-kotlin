@@ -1,4 +1,4 @@
-import jdk.internal.util.random.RandomSupport.AbstractSpliteratorGenerator.ints
+import kotlin.math.max
 import kotlin.time.measureTimedValue
 
 sealed interface Cmp {
@@ -64,8 +64,7 @@ fun main() {
                 }
         }
 
-        tailrec fun recur(i: Int, accs: Set<Long>): Set<Long> {
-            println("$i ${accs.size}")
+        tailrec fun recur(i: Int, accs: List<LongRange>): List<LongRange> {
             return if (i == -1) {
                 accs
             } else {
@@ -77,23 +76,23 @@ fun main() {
                                 is Day11.Add -> {
                                     // acc = acc1 + num
                                     // acc1 = acc - num
-                                    val acc1 = acc - inst.num
+                                    val acc1 = acc.first - inst.num..acc.last - inst.num
                                     when (inst.cmp) {
                                         is Cmp.Gt -> {
-                                            if (acc1 > inst.cmp.num) {
-                                                add(acc1)
+                                            acc1.greaterThan(inst.cmp.num)?.also {
+                                                add(it)
                                             }
-                                            if (acc <= inst.cmp.num) {
-                                                add(acc)
+                                            acc.lessThanOrEqual(inst.cmp.num)?.also {
+                                                add(it)
                                             }
                                         }
 
                                         is Cmp.Lt -> {
-                                            if (acc1 < inst.cmp.num) {
-                                                add(acc1)
+                                            acc1.lessThan(inst.cmp.num)?.also {
+                                                add(it)
                                             }
-                                            if (acc >= inst.cmp.num) {
-                                                add(acc)
+                                            acc.greaterThanOrEqual(inst.cmp.num)?.also {
+                                                add(it)
                                             }
                                         }
 
@@ -106,22 +105,22 @@ fun main() {
                                 is Day11.Sub -> {
                                     // acc = num - acc1
                                     // acc1 = num - acc
-                                    val acc1 = inst.num - acc
+                                    val acc1 = inst.num - acc.last..inst.num - acc.first
                                     when (inst.cmp) {
                                         is Cmp.Gt -> {
-                                            if (acc1 > inst.cmp.num) {
+                                            acc1.greaterThan(inst.cmp.num)?.also {
                                                 add(acc1)
                                             }
-                                            if (acc <= inst.cmp.num) {
+                                            acc.lessThanOrEqual(inst.cmp.num)?.also {
                                                 add(acc)
                                             }
                                         }
 
                                         is Cmp.Lt -> {
-                                            if (acc1 < inst.cmp.num) {
+                                            acc1.lessThan(inst.cmp.num)?.also {
                                                 add(acc1)
                                             }
-                                            if (acc >= inst.cmp.num) {
+                                            acc.greaterThanOrEqual(inst.cmp.num)?.also {
                                                 add(acc)
                                             }
                                         }
@@ -133,11 +132,11 @@ fun main() {
                                 }
                             }
                         }
-                    }.toSet(),
+                    }.merge(),
                 )
             }
         }
-        return recur(insts.indices.last, setOf(2026)).size.toLong()
+        return recur(insts.indices.last, listOf(2026L..2026)).sumOf { it.last - it.first + 1 }
     }
 
     val testInput = readInput("Day11_test")
@@ -146,4 +145,65 @@ fun main() {
     val input = readInput("Day11")
     measureTimedValue { part1(input) }.println()
     measureTimedValue { part2(input) }.println()
+}
+
+fun LongRange.lessThan(max: Long): LongRange? {
+    return if (last < max) {
+        this
+    } else if (first < max) {
+        first..<max
+    } else {
+        null
+    }
+}
+
+fun LongRange.lessThanOrEqual(max: Long): LongRange? {
+    return if (last <= max) {
+        this
+    } else if (first <= max) {
+        first..max
+    } else {
+        null
+    }
+}
+
+fun LongRange.greaterThan(min: Long): LongRange? {
+    return if (first > min) {
+        this
+    } else if (last > min) {
+        min + 1..last
+    } else {
+        null
+    }
+}
+
+fun LongRange.greaterThanOrEqual(min: Long): LongRange? {
+    return if (first >= min) {
+        this
+    } else if (last >= min) {
+        min..last
+    } else {
+        null
+    }
+}
+
+fun List<LongRange>.merge(): List<LongRange> {
+    return if (isEmpty()) {
+        emptyList()
+    } else {
+        buildList {
+            this@merge.sortedBy { it.first }.let { sorted ->
+                var mergedRange = sorted.first()
+                sorted.drop(1).forEach { range ->
+                    if (range.first > mergedRange.last + 1) {
+                        add(mergedRange)
+                        mergedRange = range
+                    } else {
+                        mergedRange = mergedRange.first..max(mergedRange.last, range.last)
+                    }
+                }
+                add(mergedRange)
+            }
+        }
+    }
 }
