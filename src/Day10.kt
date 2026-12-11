@@ -23,7 +23,7 @@ fun main() {
                         if (maze[row][col] == '@') listOf(Vec2(col, row)) else emptyList()
                     }
                 }
-                context({ v: Vec2 -> maze[v] in ".S" }) {
+                context({ v: Vec2 -> maze[v] in ".S@" }) {
                     bots.sumOf { bot ->
                         tailrec fun recur(frontier: Set<Vec2>, visited: Set<Vec2>, steps: Int): Int {
                             return if (frontier.any { maze[it] == 'S' }) {
@@ -96,10 +96,8 @@ fun main() {
                         }
                     }
                     recur(frontier = shelters.toSet(), visited = emptySet(), steps = 0)
-                }
-                context({ v: Vec2 -> maze[v] in ".S@" }) {
                     val visitedSteps = mutableMapOf<List<Vec2>, Int>()
-                    val q = PriorityQueue(compareBy<Day10State> { [steps,  bots1] -> steps + bots1.maxOf { dists[it] } })
+                    val q = PriorityQueue(compareBy<Day10State> { [steps, bots1] -> steps + bots1.maxOf { dists[it] } })
                     q.add(Day10State(steps = 0, bots = bots))
                     while (true) {
                         (var steps, val bots) = q.remove()
@@ -108,39 +106,39 @@ fun main() {
                         }
                         steps++
                         var botsNext = bots.map { it.up() }
-                        var wasVisitedSteps = visitedSteps[botsNext]
-                        if ((wasVisitedSteps == null || wasVisitedSteps > steps)) {
+                        var wasQueuedSteps = visitedSteps[botsNext]
+                        if ((wasQueuedSteps == null || wasQueuedSteps > steps)) {
                             q.add(Day10State(steps, botsNext))
                             visitedSteps[botsNext] = steps
-                            if (wasVisitedSteps != null) {
-                                q.remove(Day10State(wasVisitedSteps, botsNext))
+                            if (wasQueuedSteps != null) {
+                                q.remove(Day10State(wasQueuedSteps, botsNext))
                             }
                         }
                         botsNext = bots.map { it.down() }
-                        wasVisitedSteps = visitedSteps[botsNext]
-                        if ((wasVisitedSteps == null || wasVisitedSteps > steps)) {
+                        wasQueuedSteps = visitedSteps[botsNext]
+                        if ((wasQueuedSteps == null || wasQueuedSteps > steps)) {
                             q.add(Day10State(steps, botsNext))
                             visitedSteps[botsNext] = steps
-                            if (wasVisitedSteps != null) {
-                                q.remove(Day10State(wasVisitedSteps, botsNext))
+                            if (wasQueuedSteps != null) {
+                                q.remove(Day10State(wasQueuedSteps, botsNext))
                             }
                         }
                         botsNext = bots.map { it.left() }
-                        wasVisitedSteps = visitedSteps[botsNext]
-                        if ((wasVisitedSteps == null || wasVisitedSteps > steps)) {
+                        wasQueuedSteps = visitedSteps[botsNext]
+                        if ((wasQueuedSteps == null || wasQueuedSteps > steps)) {
                             q.add(Day10State(steps, botsNext))
                             visitedSteps[botsNext] = steps
-                            if (wasVisitedSteps != null) {
-                                q.remove(Day10State(wasVisitedSteps, botsNext))
+                            if (wasQueuedSteps != null) {
+                                q.remove(Day10State(wasQueuedSteps, botsNext))
                             }
                         }
                         botsNext = bots.map { it.right() }
-                        wasVisitedSteps = visitedSteps[botsNext]
-                        if ((wasVisitedSteps == null || wasVisitedSteps > steps)) {
+                        wasQueuedSteps = visitedSteps[botsNext]
+                        if ((wasQueuedSteps == null || wasQueuedSteps > steps)) {
                             q.add(Day10State(steps, botsNext))
                             visitedSteps[botsNext] = steps
-                            if (wasVisitedSteps != null) {
-                                q.remove(Day10State(wasVisitedSteps, botsNext))
+                            if (wasQueuedSteps != null) {
+                                q.remove(Day10State(wasQueuedSteps, botsNext))
                             }
                         }
                     }
