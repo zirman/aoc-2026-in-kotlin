@@ -26,6 +26,31 @@ data class Vec2(val x: Int, val y: Int) {
         return Vec2(x, -y)
     }
 
+    context(isValid: (Vec2) -> Boolean)
+    fun up(): Vec2 {
+        return Vec2(x, y - 1).takeIf(isValid) ?: this
+    }
+
+    context(isValid: (Vec2) -> Boolean)
+    fun down(): Vec2 {
+        return Vec2(x, y + 1).takeIf(isValid) ?: this
+    }
+
+    context(isValid: (Vec2) -> Boolean)
+    fun left(): Vec2 {
+        return Vec2(x - 1, y).takeIf(isValid) ?: this
+    }
+
+    context(isValid: (Vec2) -> Boolean)
+    fun right(): Vec2 {
+        return Vec2(x + 1, y).takeIf(isValid) ?: this
+    }
+
+    context(isValid: (Vec2) -> Boolean)
+    fun step(): List<Vec2> {
+        return listOf(up(), down(), left(), right())
+    }
+
     override fun toString(): String {
         return "$x,$y"
     }
