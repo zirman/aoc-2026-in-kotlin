@@ -1,4 +1,5 @@
 import java.util.PriorityQueue
+import kotlin.math.min
 import kotlin.text.contains
 import kotlin.time.measureTimedValue
 
@@ -100,17 +101,24 @@ fun main() {
 
                 q.add(Day10State(steps = 0, bots = bots))
                 val visitedSteps = mutableMapOf<List<Vec2>, Int>()
+                var bestSolution = Int.MAX_VALUE
                 context({ v: Vec2 -> maze[v] in ".S@" }) {
                     tailrec fun recur(): Int {
+                        if (q.isEmpty()) return bestSolution
                         val state = q.remove()
                         val bots = state.bots
                         if (bots.sumOf { dists[it] } == 0) {
-                            return state.steps
+                            if (state.steps > bestSolution) return bestSolution
+                            else {
+                                bestSolution = state.steps
+                                q.removeAll { it.steps + it.bots.maxOf { dists[it] } >= bestSolution }
+                            }
                         }
+//                        if (state.steps + bots.maxOf { dists[it] } >= bestSolution) return recur()
                         val steps = state.steps + 1
                         var botsNext = bots.map { it.up() }
                         var wasVisitedSteps = visitedSteps[botsNext]
-                        if (wasVisitedSteps == null || wasVisitedSteps > steps) {
+                        if (steps + botsNext.maxOf { dists[it] } < bestSolution && (wasVisitedSteps == null || wasVisitedSteps > steps)) {
                             q.add(Day10State(steps, botsNext))
                             visitedSteps[botsNext] = steps
                             if (wasVisitedSteps != null) {
@@ -119,7 +127,7 @@ fun main() {
                         }
                         botsNext = bots.map { it.down() }
                         wasVisitedSteps = visitedSteps[botsNext]
-                        if (wasVisitedSteps == null || wasVisitedSteps > steps) {
+                        if (steps + botsNext.maxOf { dists[it] } < bestSolution && (wasVisitedSteps == null || wasVisitedSteps > steps)) {
                             q.add(Day10State(steps, botsNext))
                             visitedSteps[botsNext] = steps
                             if (wasVisitedSteps != null) {
@@ -128,7 +136,7 @@ fun main() {
                         }
                         botsNext = bots.map { it.left() }
                         wasVisitedSteps = visitedSteps[botsNext]
-                        if (wasVisitedSteps == null || wasVisitedSteps > steps) {
+                        if (steps + botsNext.maxOf { dists[it] } < bestSolution && (wasVisitedSteps == null || wasVisitedSteps > steps)) {
                             q.add(Day10State(steps, botsNext))
                             visitedSteps[botsNext] = steps
                             if (wasVisitedSteps != null) {
@@ -137,7 +145,7 @@ fun main() {
                         }
                         botsNext = bots.map { it.right() }
                         wasVisitedSteps = visitedSteps[botsNext]
-                        if (wasVisitedSteps == null || wasVisitedSteps > steps) {
+                        if (steps + botsNext.maxOf { dists[it] } < bestSolution && (wasVisitedSteps == null || wasVisitedSteps > steps)) {
                             q.add(Day10State(steps, botsNext))
                             visitedSteps[botsNext] = steps
                             if (wasVisitedSteps != null) {
@@ -146,7 +154,7 @@ fun main() {
                         }
                         return recur()
                     }
-                    recur().also { println("foo $it") }
+                    recur()
                 }
             }
             .map { it.toLong() }
